@@ -380,12 +380,28 @@ class FullTestSuite(EvaluateConfig):
     def __init__(self):
         self.MAX_NUM_OTHER_AGENTS_OBSERVED = 19
         self.POLICIES_TO_TEST = [
-            "SAC",
-            "RVO",
-            "RVO",
+            # "RVO",
+            # "GA3C-CADRL-10",
+            # "MPC-uncert",
+            # "MPC-relax",
+            # "ProDMP-MPC",
+            # "ProDMP-MPC-GCA",
+
             "GA3C-CADRL-10",
-            "ProDMP",
-            "MPC",
+            "ProDMP-MPC-GCA",
+            "ProDMP-MPC",
+            "MPC-uncert",
+            "MPC-relax",
+            "RVO",
+
+            # "ProDMP-MPC",
+            # "MPC-relax",
+            # "GA3C-CADRL-10",
+            # "RVO",
+            # "MPC-uncert",
+            # "ProDMP-MPC-GCA",
+
+
             # 'GA3C-CADRL-4-WS-4-1', 'GA3C-CADRL-4-WS-4-2', 'GA3C-CADRL-4-WS-4-3', 'GA3C-CADRL-4-WS-4-4', 'GA3C-CADRL-4-WS-4-5',
             # 'GA3C-CADRL-4-WS-6-1', 'GA3C-CADRL-4-WS-6-2', 'GA3C-CADRL-4-WS-6-3', 'GA3C-CADRL-4-WS-6-4',
             # 'GA3C-CADRL-4-WS-8-1', 'GA3C-CADRL-4-WS-8-2', 'GA3C-CADRL-4-WS-8-3', 'GA3C-CADRL-4-WS-8-4',
