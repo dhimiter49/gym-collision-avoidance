@@ -504,11 +504,11 @@ policies = {
         "sensors": ["agents_abs_states"],
     },
     "MPC-uncert": {
-        "policy": "MPC",
+        "policy": "MPC-uncert",
         "sensors": ["agents_abs_states"],
     },
     "MPC-relax": {
-        "policy": "MPC",
+        "policy": "MPC-relax",
         "sensors": ["agents_abs_states"],
     },
     "ProDMP": {
@@ -516,11 +516,11 @@ policies = {
         "sensors": ["agents_abs_states", "laservelscan"],
     },
     "ProDMP-MPC": {
-        "policy": "ProDMP",
+        "policy": "ProDMP-MPC",
         "sensors": ["agents_abs_states", "laservelscan"],
     },
     "ProDMP-MPC-GCA": {
-        "policy": "ProDMP",
+        "policy": "ProDMP-MPC-GCA",
         "sensors": ["agents_abs_states", "laservelscan"],
     },
     "SAC": {

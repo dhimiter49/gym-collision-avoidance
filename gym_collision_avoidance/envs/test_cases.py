@@ -91,7 +91,11 @@ policy_dict = {
     "static": StaticPolicy,
     "CADRL": CADRLPolicy,
     "ProDMP": ProDMPPolicy,
+    "ProDMP-MPC": ProDMPPolicy,
+    "ProDMP-MPC-GCA": ProDMPPolicy,
     "MPC": MPCPolicy,
+    "MPC-uncert": MPCPolicy,
+    "MPC-relax": MPCPolicy,
     "SAC": SACPolicy,
 }
 
