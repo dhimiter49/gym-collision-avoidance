@@ -47,6 +47,7 @@ class MPCPolicy(InternalPolicy):
         """
         self.n_crowd = kwargs["n_crowd"]
         radius = kwargs["radius"]
+        mode = kwargs["mode"]
         radius_crowd = kwargs.get("radius_crowd", None)
         self.agent_dir = kwargs.get("initial_heading", 0)
         mpc_type = MPC_DICT["-v"]  # velocity control
@@ -57,23 +58,56 @@ class MPCPolicy(InternalPolicy):
         stability_coeff = 0.1
 
         self.planner = Plan(N, DT, max_vel)
-        self.mpc = get_mpc(
-            mpc_type,
-            horizon=N,
-            dt=DT,
-            physical_space=radius,
-            radius_crowd=radius_crowd,
-            const_dist_crowd=0.81001,
-            agent_max_vel=max_vel,
-            agent_max_acc=max_acc,
-            crowd_max_vel=max_vel,
-            crowd_max_acc=max_acc,
-            n_crowd=self.n_crowd,
-            uncertainty="rdist",
-            stability_coeff=stability_coeff,
-            horizon_tries=3,
-            relax_uncertainty=0.5
-        )
+        if mode == "uncert":
+            self.mpc = get_mpc(
+                mpc_type,
+                horizon=N,
+                dt=DT,
+                physical_space=radius,
+                radius_crowd=radius_crowd,
+                const_dist_crowd=0.81001,
+                agent_max_vel=max_vel,
+                agent_max_acc=max_acc,
+                crowd_max_vel=max_vel,
+                crowd_max_acc=max_acc,
+                # n_crowd=self.n_crowd,
+                uncertainty="dist",
+                # stability_coeff=stability_coeff,
+                horizon_tries=3,
+                # relax_uncertainty=0.5
+            )
+        elif mode == "relax":
+            self.mpc = get_mpc(
+                mpc_type,
+                horizon=N,
+                dt=DT,
+                physical_space=radius,
+                radius_crowd=radius_crowd,
+                const_dist_crowd=0.81001,
+                agent_max_vel=max_vel,
+                agent_max_acc=max_acc,
+                crowd_max_vel=max_vel,
+                crowd_max_acc=max_acc,
+                # n_crowd=self.n_crowd,
+                uncertainty="rdist",
+                # stability_coeff=stability_coeff,
+                horizon_tries=3,
+                relax_uncertainty=0.5
+            )
+        else:
+            self.mpc = get_mpc(
+                mpc_type,
+                horizon=N,
+                dt=DT,
+                physical_space=radius,
+                radius_crowd=radius_crowd,
+                const_dist_crowd=0.81001,
+                agent_max_vel=max_vel,
+                agent_max_acc=max_acc,
+                crowd_max_vel=max_vel,
+                crowd_max_acc=max_acc,
+                horizon_tries=3
+            )
 
 
     def find_next_action(self, obs, agents, i):

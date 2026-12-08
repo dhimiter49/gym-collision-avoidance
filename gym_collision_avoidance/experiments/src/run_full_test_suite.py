@@ -58,26 +58,29 @@ def reset_env(
     radius_agents = [agent.radius for agent in agents]
     if prev_agents is None:
         for i, (p, agent) in enumerate(zip(policy, agents)):
-            if "MPC" == p:
+            mode = p.split('-')[-1]
+            if "MPC" == p[:3]:
                 agent.policy.initialize_network(
                     n_crowd=num_agents - 1,
                     radius_crowd=np.delete(radius_agents, i),
                     radius=radius_agents[i],
-                    initial_heading=agent.heading_global_frame
+                    initial_heading=agent.heading_global_frame,
+                    mode=mode,
                 )
-            if "ProDMP" == p:
-                checkpt_name = (
-                    # "/home/dhimiter/Documents/RAM/TrustRegionProjections/archive/"
-                    # "const_lidar_vel/prodmp_mpc_cnn/scale8/"
-                    # "34686aa4-7042-4853-bf2b-bd148d3b3731_"
-                    "/home/dhimiter/Documents/RAM/TrustRegionProjections/results/"
-                    "mp_config/CrowdNavigationORCALiDARVel-v0/"
-                    "dcd8c1df-434c-4761-b304-5c3a6e470f7d"
-                    # "75fef92e-725d-46f2-9c8e-cfcfd62a6efa"
-                    # "/home/dhimiter/Documents/RAM/TrustRegionProjections/results/"
-                    # "mp_config/CrowdNavigationConstLiDARVel-v0/"
-                    # "0e61cde4-e62b-4549-8a96-09d84e5ac280/"
-                )
+            if "ProDMP" == p[:6]:
+                if mode == "GCA":
+                    checkpt_name = (
+                        "/home/dhimiter/Documents/RAM/TrustRegionProjections/results/"
+                        "mp_config/CrowdNavigationORCALiDARVel-v0/"
+                        "495d634c-9fe8-4cbe-9bcf-6dfd61ec2980/"
+                    )
+                else:
+                    checkpt_name = (
+                        "/home/dhimiter/Documents/RAM/TrustRegionProjections/results/"
+                        "mp_config/CrowdNavigationORCALiDARVel-v0/"
+                        "default_prox0.5_relax0.75_ht3/"
+                        "5458c81a-47b3-4a1a-873b-f212bff4e20e_"
+                    )
                 agent.policy.initialize_network(
                     checkpt_name=checkpt_name,
                     n_crowd=num_agents - 1,

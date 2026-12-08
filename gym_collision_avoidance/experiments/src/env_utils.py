@@ -503,7 +503,23 @@ policies = {
         "policy": "MPC",
         "sensors": ["agents_abs_states"],
     },
+    "MPC-uncert": {
+        "policy": "MPC",
+        "sensors": ["agents_abs_states"],
+    },
+    "MPC-relax": {
+        "policy": "MPC",
+        "sensors": ["agents_abs_states"],
+    },
     "ProDMP": {
+        "policy": "ProDMP",
+        "sensors": ["agents_abs_states", "laservelscan"],
+    },
+    "ProDMP-MPC": {
+        "policy": "ProDMP",
+        "sensors": ["agents_abs_states", "laservelscan"],
+    },
+    "ProDMP-MPC-GCA": {
         "policy": "ProDMP",
         "sensors": ["agents_abs_states", "laservelscan"],
     },
